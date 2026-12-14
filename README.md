@@ -70,8 +70,8 @@ docs/SUPABASE.md
 
 ## Créditos de contenido de prueba
 
-- Fotos: [Unsplash](https://unsplash.com/license) (uso comercial libre). No se usó Pinterest: sus imágenes tienen derechos de sus autores y no permite enlazarlas.
+- Fotos: [Unsplash](https://unsplash.com/license) (uso comercial libre).
 - Videos: [Pexels](https://www.pexels.com/license/) (uso comercial libre).
-- Tipografía: Inter Tight (Google Fonts), en lugar de la tipografía comercial del sitio de referencia.
+- Tipografía: Inter Tight (Google Fonts).
 
 Reemplaza las fotos y videos de prueba por las de tus propias prendas antes de publicar. Revisa los textos legales con un asesor.
