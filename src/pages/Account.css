@@ -1,0 +1,74 @@
+.account {
+  padding: 60px var(--pad) 0;
+}
+.account__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px var(--pad);
+}
+.account__perks {
+  margin: 30px 0 16px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.account__switch {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.account__switch button {
+  text-transform: uppercase;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--grey-3);
+}
+.account__switch .is-active {
+  color: var(--black);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.account__form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 480px;
+  align-items: stretch;
+}
+.account__form > .btn:not(.btn--block) {
+  align-self: flex-start;
+}
+.account__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 24px;
+}
+.member-card {
+  margin-top: 24px;
+  background: var(--accent);
+  padding: 14px;
+  max-width: 420px;
+  font-size: var(--fs-m);
+}
+.demo-box {
+  border: 1px dashed var(--black);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.orders {
+  width: 100%;
+  border-collapse: collapse;
+}
+.orders td {
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--grey-2);
+}
+@media (max-width: 860px) {
+  .account__grid {
+    grid-template-columns: 1fr;
+  }
+}

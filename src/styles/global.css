@@ -1,0 +1,344 @@
+/* =========================================================
+   Sistema visual: blanco/negro, tipografía grotesca, grillas a sangre,
+   mayúsculas pequeñas para navegación y títulos grandes de tracking negativo.
+   ========================================================= */
+:root {
+  --black: #000;
+  --white: #fff;
+  --grey-1: #f3f3f3;
+  --grey-2: #e6e6e6;
+  --grey-3: #9b9b9b;
+  --grey-4: #5c5c5c;
+  --accent: #d6ff3d; /* acento juvenil para miembros/ofertas */
+  --sale: #c4281c;
+  --font: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
+  --pad: 10px;
+  --header-h: 46px;
+  --fs-xs: 11px;
+  --fs-s: 12px;
+  --fs-m: 14px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-s);
+  line-height: 1.35;
+  color: var(--black);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+:focus-visible {
+  outline: 1px solid var(--black);
+  outline-offset: 2px;
+}
+
+/* ---------- Tipografía ---------- */
+.t-xs {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-weight: 500;
+}
+.t-display {
+  font-size: clamp(40px, 6.4vw, 92px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+.t-h1 {
+  font-size: clamp(34px, 4.6vw, 64px);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.t-h2 {
+  font-size: clamp(26px, 2.8vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+.t-body {
+  font-size: var(--fs-m);
+  line-height: 1.45;
+  max-width: 46ch;
+}
+.muted {
+  color: var(--grey-4);
+}
+.underline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  background: var(--black);
+  color: var(--white);
+  border: 1px solid var(--black);
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+.btn:hover {
+  background: var(--white);
+  color: var(--black);
+}
+.btn--light {
+  background: var(--white);
+  color: var(--black);
+  border-color: var(--white);
+}
+.btn--light:hover {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--black);
+}
+.btn--ghost:hover {
+  background: var(--black);
+  color: var(--white);
+}
+.btn--block {
+  width: 100%;
+}
+.btn[disabled] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.link-arrow::after {
+  content: ' →';
+}
+
+/* ---------- Formularios ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.input,
+.field input,
+.field select,
+.field textarea {
+  border: 0;
+  border-bottom: 1px solid var(--black);
+  background: transparent;
+  padding: 8px 0;
+  font-size: var(--fs-m);
+  border-radius: 0;
+  outline: none;
+  width: 100%;
+}
+.field textarea {
+  border: 1px solid var(--black);
+  padding: 8px;
+  min-height: 90px;
+  resize: vertical;
+}
+.check {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: var(--fs-s);
+  line-height: 1.4;
+  cursor: pointer;
+}
+.check input {
+  margin: 1px 0 0;
+  accent-color: var(--black);
+}
+.form-error {
+  color: var(--sale);
+  font-size: var(--fs-s);
+}
+.form-ok {
+  background: var(--grey-1);
+  padding: 12px;
+  font-size: var(--fs-s);
+}
+
+/* ---------- Layout ---------- */
+.page {
+  padding-top: var(--header-h);
+  min-height: 70vh;
+}
+.wrap {
+  padding: 0 var(--pad);
+}
+.section {
+  margin-top: 90px;
+}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--pad) 10px;
+}
+
+/* ---------- Badges / precios ---------- */
+.badge {
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.badge--sale {
+  color: var(--sale);
+}
+.badge--member {
+  background: var(--accent);
+  padding: 2px 5px;
+  color: var(--black);
+}
+.price-old {
+  text-decoration: line-through;
+  color: var(--grey-3);
+  margin-right: 6px;
+}
+.price-sale {
+  color: var(--sale);
+}
+
+/* ---------- Revelado on scroll (Locomotive agrega .is-inview) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+.reveal.is-inview {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Skeleton ---------- */
+.skeleton {
+  background: linear-gradient(90deg, var(--grey-1), var(--grey-2), var(--grey-1));
+  background-size: 200% 100%;
+  animation: sk 1.2s infinite linear;
+}
+@keyframes sk {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ---------- Overlays ---------- */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 80;
+  animation: fade 0.3s;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+.modal {
+  position: fixed;
+  z-index: 90;
+  background: var(--white);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(520px, calc(100vw - 20px));
+  max-height: calc(100vh - 20px);
+  overflow: auto;
+  padding: 28px;
+}
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+}
+.demo-flag {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: var(--accent);
+  font-size: 10px;
+  padding: 4px 8px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  .section {
+    margin-top: 60px;
+  }
+}
+
+/* Aviso al volver de confirmar / darse de baja del boletín */
+.sub-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 120;
+  max-width: calc(100vw - 32px);
+  padding: 14px 20px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 14px;
+  cursor: pointer;
+}

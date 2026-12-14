@@ -1,0 +1,95 @@
+.cookie {
+  position: fixed;
+  z-index: 70;
+  right: var(--pad);
+  bottom: var(--pad);
+  width: min(360px, calc(100vw - 20px));
+  background: var(--white);
+  padding: 12px;
+  box-shadow: 0 0 0 1px var(--grey-2);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: var(--fs-s);
+  animation: up 0.5s var(--ease);
+}
+@keyframes up {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+}
+.cookie__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cookie__btns {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cookie-prefs {
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+}
+.cookie-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+  border-top: 1px solid var(--grey-2);
+  cursor: pointer;
+}
+.cookie-row > span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.switch {
+  appearance: none;
+  width: 34px;
+  height: 18px;
+  border: 1px solid var(--black);
+  border-radius: 20px;
+  position: relative;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--black);
+  transition: transform 0.25s var(--ease);
+}
+.switch:checked {
+  background: var(--black);
+}
+.switch:checked::after {
+  background: var(--white);
+  transform: translateX(16px);
+}
+.switch:disabled {
+  opacity: 0.5;
+}
+
+.notify {
+  position: fixed;
+  z-index: 75;
+  left: var(--pad);
+  bottom: var(--pad);
+  width: min(380px, calc(100vw - 20px));
+  background: var(--white);
+  padding: 22px 18px 18px;
+  box-shadow: 0 0 0 1px var(--grey-2), 0 20px 50px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: up 0.6s var(--ease);
+}
